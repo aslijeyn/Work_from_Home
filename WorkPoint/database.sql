@@ -1,0 +1,27 @@
+CREATE DATABASE IF NOT EXISTS workpoint CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE workpoint;
+CREATE TABLE users (
+ id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120) NOT NULL,
+ email VARCHAR(190) NOT NULL UNIQUE, password VARCHAR(255) NOT NULL,
+ role ENUM('admin','employee') NOT NULL DEFAULT 'employee',
+ active TINYINT(1) NOT NULL DEFAULT 1, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE attendance (
+ id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, work_date DATE NOT NULL,
+ clock_in DATETIME NOT NULL, clock_out DATETIME NULL,
+ status ENUM('Present','Completed') NOT NULL DEFAULT 'Present',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE tasks (
+ id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, title VARCHAR(180) NOT NULL,
+ description TEXT, priority ENUM('Low','Normal','High') NOT NULL DEFAULT 'Normal',
+ due_date DATE NULL, status ENUM('Pending','In Progress','Completed') NOT NULL DEFAULT 'Pending',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE activity_logs (
+ id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, title VARCHAR(180) NOT NULL,
+ details TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
